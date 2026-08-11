@@ -1,0 +1,78 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق المطور 𝐗</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --syria-green: #007A3D; --syria-red: #CE1126; --gold: #FFD700; }
+        body {
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('https://i.ibb.co/6R9kKvST/IMG-20260811-210437.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white; font-family: sans-serif; padding: 20px; margin: 0; min-height: 100vh;
+        }
+        .card { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(10px); border: 1px solid var(--syria-green); padding: 15px; border-radius: 15px; margin-bottom: 15px; text-align: center; }
+        .progress-bar { height: 12px; background: #333; border-radius: 6px; overflow: hidden; margin: 10px 0; }
+        #fill { height: 100%; background: var(--gold); width: 0%; transition: width 0.4s ease; }
+        .box { font-size: 45px; cursor: pointer; margin: 10px; display: inline-block; transition: transform 0.2s; }
+        .box:hover { transform: scale(1.1); }
+    </style>
+</head>
+
+
+<body>
+    <div style="text-align:center; margin-bottom: 20px;">
+        <div style="display: flex; justify-content: center; gap: 8px; color: var(--syria-red); margin-bottom: 5px;">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <h2>المطور 𝐗</h2>
+    </div>
+
+    <div class="card">
+        <h3><i class="fa-solid fa-chart-line" style="color: var(--gold);"></i> إحصائياتي وبروفايلي</h3>
+        <p>المستوى: <span id="level" style="color: var(--syria-green); font-weight: bold;">المستوى 1</span></p>
+        <div class="progress-bar"><div id="fill"></div></div>
+        <p id="progressTxt" style="font-size: 12px; color: #ccc;">0 / 100 تحميل للمستوى التالي</p>
+    </div>
+
+    <div class="card">
+        <h3><i class="fa-solid fa-gift" style="color: var(--gold);"></i> صندوق الحظ (نسبة 1%)</h3>
+        <p style="font-size: 13px; color: #ccc;">المحاولات المتبقية اليوم: <span id="attempts" style="color: var(--gold); font-weight: bold;">3</span> / 3</p>
+        <div class="box" onclick="tryLuck()">🎁</div>
+        <p id="gameResult" style="margin-top: 10px; font-weight: bold;"></p>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        let totalDownloads = 145; 
+        let attempts = 3;
+
+        function updateStats() {
+            let level = Math.floor(totalDownloads / 100) + 1;
+            let progress = totalDownloads % 100;
+            document.getElementById('level').innerText = `المستوى ${level}`;
+            document.getElementById('progressTxt').innerText = `${progress} / 100 تحميل`;
+            document.getElementById('fill').style.width = `${progress}%`;
+        }
+
+        function tryLuck() {
+            if(attempts <= 0) {
+                tg.showAlert("انتهت محاولاتك اليومية! عاود التجربة غداً.");
+                return;
+            }
+            attempts--;
+            document.getElementById('attempts').innerText = attempts;
+
+            if(Math.random() < 0.01) {
+                document.getElementById('gameResult').innerHTML = "<span style='color: var(--gold);'>🎉 مبروك! فزت بنقاط ذهبية!</span>";
+            } else {
+                document.getElementById('gameResult').innerHTML = "<span style='color: var(--syria-red);'>❌ خالي! حظ أوفر.</span>";
+            }
+        }
+        updateStats();
+    </script>
+</body>
+
